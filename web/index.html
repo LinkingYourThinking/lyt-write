@@ -1336,16 +1336,18 @@ $('newBtn').addEventListener('click',function(){
 
 
 /* ---------- Support the book ---------- */
-/* Store links search by the book's title and author; swap in exact product links when they're final. */
+/* The book's store pages (Nick, Dec 23), with search and session tracking trimmed off the links.
+   Goodreads is still a search until its book page is set. */
 var BOOK_Q='Linking%20Your%20Thinking%20Nick%20Milo';
 var STORES=[
-  ['Amazon','https://www.amazon.com/s?k='+BOOK_Q],
-  ['Barnes & Noble','https://www.barnesandnoble.com/s/'+BOOK_Q],
-  ['Bookshop.org','https://bookshop.org/search?keywords='+BOOK_Q],
-  ['Audible','https://www.audible.com/pd/B0HNJ9QVVC']
+  ['Amazon','https://www.amazon.com/dp/1668224909'],
+  ['Barnes & Noble','https://www.barnesandnoble.com/w/linking-your-thinking-nick-milo/1151721795?ean=9781668224908'],
+  ['Readwise Books','https://readwise.io/books/102450293/nick-milo-linking-your-thinking/9781668224915'],
+  ['Bookshop.org','https://bookshop.org/p/books/linking-your-thinking-organize-your-thoughts-develop-your-ideas-and-unleash-creative-breakthroughs-nick-milo/e35b0e31838a70ad?ean=9781668224908'],
+  ['Audible','https://www.audible.com/pd/Linking-Your-Thinking-Audiobook/B0HNJ9QVVC']
 ];
 var REVIEWS=[
-  ['Amazon','https://www.amazon.com/s?k='+BOOK_Q],
+  ['Amazon','https://www.amazon.com/review/create-review?asin=1668224909'],
   ['Goodreads','https://www.goodreads.com/search?q='+BOOK_Q]
 ];
 var CHEV_L='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>';
