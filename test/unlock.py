@@ -41,13 +41,13 @@ with sync_playwright() as p:
     pg.click('#unlockBtn'); pg.click('[data-pick=ik]'); pg.click('text=Revert to default'); assert theme(pg)=='play'
     # an ebook claim while trying a hardcover theme: the ebook things open, the theme comes off and says why
     pg.click('[data-pick=literata]'); pg.click('.pbook .pgo'); assert pg.locator('.pst a').count()==5; shot(pg,'%d-3-stores'%w); pg.click('text=I’ve already ordered it'); shot(pg,'%d-4-claim'%w)
-    pg.click('.pbook .pgo'); assert 'Pick the edition' in pg.inner_text('.pmsg'); pg.click('.peds >> text=Ebook'); pg.fill('.pbook [type=text]','hello'); pg.click('.pbook .pgo'); assert 'order number' in pg.inner_text('.pmsg'); pg.fill('.pbook [type=text]','D01-12345'); pg.fill('.pbook [type=email]','sam@'); pg.click('.pbook .pgo'); assert 'email' in pg.inner_text('.pmsg'); pg.fill('.pbook [type=email]','Sam@example.com'); pg.click('.pbook .pgo')
+    pg.click('.pbook .pgo'); assert 'Pick the edition' in pg.inner_text('.pmsg'); pg.click('.peds >> text=Ebook'); pg.fill('.pbook [type=text]','hello'); pg.click('.pbook .pgo'); assert 'order number' in pg.inner_text('.pmsg'); pg.fill('.pbook [type=text]','D01-4829105-7730264'); pg.fill('.pbook [type=email]','sam@'); pg.click('.pbook .pgo'); assert 'email' in pg.inner_text('.pmsg'); pg.fill('.pbook [type=email]','Sam@example.com'); pg.click('.pbook .pgo')
     assert ls(pg,'own')=={'any':True,'hard':False} and ls(pg,'font')=='literata' and pg.inner_text('#unlockBtn').strip()=='LYT Pass'; shot(pg,'%d-5-yours'%w)
     pg.click('[data-pick=pk]'); assert ls(pg,'theme')=='pk'; pg.reload(); assert theme(pg)=='pk' and font(pg)=='literata'; pg.click('#unlockBtn'); pg.click('[data-pick=to]'); assert ls(pg,'theme')=='pk' and pg.inner_text('.pbook .pgo')=='Get it with the hardcover'; pg.click('text=Revert to default'); assert theme(pg)=='pk'
     # nothing they typed left the page
-    assert not any('12345' in u or 'example.com' in u for u in pg.sent)
+    assert not any('583920417' in u or 'example.com' in u for u in pg.sent)
     # to LYT Pass, carrying the claim after the #
-    pg.click('text=Use this on your other devices'); pg.wait_for_url('https://lytpass.com/**'); u=pg.url; assert u.startswith('https://lytpass.com/?app=write#claim='); c=u.split('#claim=')[1]; assert json.loads(base64.urlsafe_b64decode(c+'='*(-len(c)%4)))=={'edition':'ebook','order':'D01-12345','email':'sam@example.com'}; pg.context.close()
+    pg.click('text=Use this on your other devices'); pg.wait_for_url('https://lytpass.com/**'); u=pg.url; assert u.startswith('https://lytpass.com/?app=write#claim='); c=u.split('#claim=')[1]; assert json.loads(base64.urlsafe_b64decode(c+'='*(-len(c)%4)))=={'edition':'ebook','order':'D01-4829105-7730264','email':'sam@example.com'}; pg.context.close()
   # coming back with a pass
   for un,own in ((['book'],{'any':True,'hard':False}),(['book','book-hardcover'],{'any':True,'hard':True})):
     pg=page(hash='#pass='+seal(un)); pg.wait_for_selector('.toast.show'); assert ls(pg,'own')==own and 'pass=' not in pg.url and pg.inner_text('#unlockBtn').strip()=='LYT Pass'; pg.click('.toast button'); assert pg.locator('#passCard.open').count()
