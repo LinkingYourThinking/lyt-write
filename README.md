@@ -2,7 +2,7 @@
 
 A blank page for freewriting, from Linking Your Thinking. When you're done, **Clip** sends the page into your Obsidian vault, exactly where and how you set it up, in one click.
 
-Live at [lytwriter.com](https://lytwriter.com) (pre-launch, not indexed).
+Live at [lytwrite.com](https://lytwrite.com) (pre-launch, not indexed). lytwriter.com forwards there.
 
 ## How it works
 - One self-contained page: `web/index.html`. No build step, no server, no accounts.
