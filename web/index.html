@@ -94,8 +94,8 @@ body.typing header:focus-within{opacity:1}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;color:var(--title);white-space:nowrap}
 /* LYT Mode: the name in faded cyan, which sits with the motif's violet-blue circle and pink-yellow square better than the yellow titles */
 [data-lw-theme="dark"] .brand{color:var(--ink)}
-/* the name a touch less casual than the page (Recursive's Casual axis: 1 is fully casual, 0 is linear) */
-[data-font="recursive"] .brand{font-variation-settings:'CASL' .8}
+/* the app's name at Casual .4: fully casual gives the capital L a blob on its right edge (Nick, Dec 24); the page itself stays at 1 */
+[data-font="recursive"] .brand{font-variation-settings:'CASL' .4}
 .motif{display:flex;align-items:center}
 .motif i{display:block;width:14px;height:1px;background:var(--ink)}
 .count{font-size:11px;color:var(--muted);white-space:nowrap}
