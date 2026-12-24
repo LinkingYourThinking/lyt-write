@@ -11,7 +11,7 @@ Live at [lytwriter.com](https://lytwriter.com) (pre-launch, not indexed).
 - Destinations: new note, add to a note (top or bottom), or the daily note (top or bottom), each with vault, folder, note name, properties and content. Variables: `{{date}}`, `{{time}}`, `{{title}}`, `{{words}}`, `{{text}}`.
 
 ## Deploy
-Netlify publishes `web/` on every push to `main` (`netlify.toml`). Pre-launch, `web/robots.txt`, the robots meta tag and an `X-Robots-Tag` header keep search engines out; remove all three at launch.
+Repo: `LinkingYourThinking/lyt-write` (renamed from `lyt-writer` on Dec 24, 2026). Netlify publishes `web/` on every push to `main` (`netlify.toml`). Pre-launch, `web/robots.txt`, the robots meta tag and an `X-Robots-Tag` header keep search engines out; remove all three at launch.
 
 ## Credit
 The clip handoff is adapted from [Obsidian Web Clipper](https://github.com/obsidianmd/obsidian-clipper) (MIT). See `NOTICE`. LYT Writer is not made by or affiliated with Obsidian.
