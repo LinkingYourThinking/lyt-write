@@ -267,7 +267,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .dest{background:var(--soft)}
 .dest > .dh:hover{background:color-mix(in srgb,var(--band) 60%,var(--soft))}
 .danger{border:0;background:none;color:#b00020;font-size:12px;font-weight:600;padding:5px 6px;border-radius:8px}
-[data-lw-theme="dark"] .danger{color:#ff8a9a}
+[data-lw-theme="dark"] .danger,[data-lw-theme="ik"] .danger{color:#ff8a9a}
 .danger:hover{background:var(--band)}
 
 /* recent */
@@ -292,16 +292,99 @@ kbd{font-family:inherit;font-size:11.5px;border:1px solid var(--line);border-bot
 .toast.show{display:flex}
 .toast button{border:0;background:none;color:inherit;font-weight:700;text-decoration:underline;padding:0}
 
+/* ---------- book themes and fonts: the Linear Calendar's eight colors, worn by the whole page ---------- */
+[data-lw-theme="p"]{ --edge:#4a3563; --bg:#f8f3fd; --ink:#2b1a3d; --title:#2b1a3d; --muted:#655577; --line:#dccfeb; --hair:#e8def3; --soft:#f0e7f9; --accent:#7340a5; --accent-ink:#fff; --band:rgba(115,64,165,.12); }
+[data-lw-theme="y"]{ --edge:#5c4710; --bg:#fff8e1; --ink:#3a2c0c; --title:#3a2c0c; --muted:#6f5c2e; --line:#ecdba6; --hair:#f3e7c0; --soft:#fcf0cb; --accent:#8a5a00; --accent-ink:#fff; --band:rgba(233,174,28,.22); }
+[data-lw-theme="cy"]{ --edge:#1d4a59; --bg:#eef9fd; --ink:#12303c; --title:#12303c; --muted:#456472; --line:#c2e2ee; --hair:#d6edf5; --soft:#e0f3f9; --accent:#0a6e8c; --accent-ink:#fff; --band:rgba(19,182,227,.16); }
+[data-lw-theme="pk"]{ --edge:#6b2a48; --bg:#fff3f8; --ink:#3d1628; --title:#3d1628; --muted:#7a4e62; --line:#f2cddd; --hair:#f7deea; --soft:#fde8f1; --accent:#bd2461; --accent-ink:#fff; --band:rgba(237,57,130,.13); }
+[data-lw-theme="ct"]{ --edge:#2f4a22; --bg:#f9fce6; --ink:#1f3315; --title:#1f3315; --muted:#52663f; --line:#d5e3ad; --hair:#e4eec6; --soft:#f0f6d2; --accent:#14733a; --accent-ink:#fff; --band:rgba(130,180,40,.2); }
+[data-lw-theme="ik"]{ --edge:#5d5173; --bg:#17131f; --ink:#d9d0ea; --title:#f3edff; --muted:#a396b8; --line:#332b42; --hair:#282135; --soft:#201a2b; --accent:#b996ea; --accent-ink:#17131f; --band:rgba(185,150,234,.16); color-scheme:dark; }
+[data-lw-theme="to"]{ --edge:#6e3a20; --bg:#fbf1e8; --ink:#42210f; --title:#42210f; --muted:#785340; --line:#e8cfbd; --hair:#f0dfd1; --soft:#f6e6d9; --accent:#a4461f; --accent-ink:#fff; --band:rgba(181,83,44,.14); }
+[data-lw-theme="xo"]{ --edge:#111; --bg:#fff; --ink:#111; --title:#111; --muted:#585858; --line:#d4d4d4; --hair:#e6e6e6; --soft:#f5f5f5; --accent:#111; --accent-ink:#fff; --band:rgba(0,0,0,.08); }
+[data-font="literata"]{ --font:'Literata', Georgia, serif; }
+[data-font="courier"]{ --font:'Courier Prime', 'Courier New', monospace; }
+[data-font="fraunces"]{ --font:'Fraunces', Georgia, serif; }
+/* the Unlock switch, the same one as the LYT Linear Calendar's: off, an orange knob with a lock; on, it has crossed over as a check and says LYT Pass */
+.ulk{position:relative;flex:none;margin-left:auto;margin-right:clamp(10px,3vw,44px);display:inline-flex;align-items:center;height:36px;padding:0 14px 0 42px;border:0;border-radius:9px;overflow:hidden;font-size:14px;font-weight:800;line-height:1;white-space:nowrap;color:#1d1d24;background:#fff;box-shadow:inset 0 0 0 1.5px #6c2f90;transition:padding .35s ease,color .2s,box-shadow .2s}
+.ulk + .tools{margin-left:0}
+.ulk::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#6c2f90,#13b6e3);clip-path:inset(0 100% 0 0);transition:clip-path .35s ease}
+.ulk .pl{position:relative;z-index:1;transition:transform .25s ease}
+.ulk .pk{position:absolute;z-index:2;left:4px;top:4px;width:28px;height:28px;border-radius:6px;color:#fff;background:linear-gradient(45deg,#ed3982,#ffcf34);box-shadow:0 1px 4px rgba(20,10,60,.4),inset 0 1px 0 rgba(255,255,255,.6);transition:left .35s ease}
+.ulk .pk svg{position:absolute;left:6px;top:6px;width:16px;height:16px;overflow:visible;transition:opacity .2s}
+.ulk .ok{opacity:0}
+.ulk .sh{transform-box:view-box;transform-origin:3.8px 5.4px;transition:transform .25s ease}
+.ulk.haspass{padding:0 42px 0 14px;color:#fff;box-shadow:0 2px 10px rgba(19,182,227,.35)}
+.ulk.haspass::before{clip-path:inset(0)}
+.ulk.haspass .pk{left:calc(100% - 32px)}
+.ulk.haspass .lk{opacity:0}.ulk.haspass .ok{opacity:1}
+.ulk.haspass:hover{box-shadow:0 2px 14px rgba(19,182,227,.6)}
+@media(hover:hover){
+.ulk:not(.haspass):hover{background:linear-gradient(90deg,#574fa4 26px,rgba(108,47,144,.14) 42px,rgba(108,47,144,0) 80%) #fff;box-shadow:inset 0 0 0 1.5px #6c2f90,0 0 0 4px rgba(255,190,40,.28)}
+.ulk:not(.haspass):hover::before{clip-path:inset(0 calc(100% - 26px) 0 0)}
+.ulk:not(.haspass):hover .pk{left:12px}
+.ulk:not(.haspass):hover .pl{transform:translateX(6px)}
+.ulk:not(.haspass):hover .sh{transform:rotate(-16deg)}
+}
+.ulk.glint::after{content:'';position:absolute;z-index:1;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.5) 50%,transparent 60%) 130% 0/260% 100% no-repeat;animation:passglint 1.1s ease-in-out 1s 1 both;pointer-events:none}
+@keyframes passglint{from{background-position:130% 0}to{background-position:-40% 0}}
+@media(prefers-reduced-motion:reduce){.ulk::before{transition:none!important}.ulk.glint::after{display:none}}
+/* its panel: the book on the left, what it opens on the right */
+#passCard{width:min(680px,calc(100vw - 24px));padding:12px;background:var(--bg)}
+.pcols{display:grid;grid-template-columns:236px minmax(0,1fr);gap:12px;align-items:stretch}
+.pbook{background:#6c2f90;color:#fff;border-radius:10px;padding:18px;display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-height:340px}
+.pbook img{width:62px;height:auto;border-radius:3px;box-shadow:0 6px 16px rgba(0,0,0,.35);transform:rotate(-4deg);margin-bottom:4px}
+.pbook h2{color:#fff;font-size:21px;line-height:1.22}
+.pbook p{color:rgba(255,255,255,.92);font-size:13px}
+.pbook button,.pbook .pst a{border:0;border-radius:8px;font-weight:700;width:100%;text-align:left}
+.pbook .pgo{background:#ffcf34;color:#2a1240;padding:11px 14px;min-height:42px;text-align:center}
+.pbook .pln{background:none;color:#fff;padding:7px 0;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.pbook .pst{display:flex;flex-direction:column;gap:2px;width:100%}
+.pbook .pst a{display:flex;justify-content:space-between;align-items:center;color:#fff;text-decoration:none;padding:8px 10px;margin:0 -10px;width:calc(100% + 20px)}
+.pbook .pst a:hover{background:rgba(255,255,255,.14)}
+.pbook form{display:flex;flex-direction:column;gap:8px;width:100%}
+.pbook .peds{display:flex;gap:4px}
+.pbook .peds button{flex:1 1 auto;width:auto;background:none;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6);padding:8px 2px;text-align:center;font-size:12px}
+.pbook .peds button[aria-checked=true]{background:#fff;color:#6c2f90}
+.pbook input{width:100%;border:0;border-radius:8px;padding:10px 12px;background:#fff;color:#1d1d24}
+.pbook input::placeholder{color:#6b6775}
+.pbook .pmsg{font-size:12px;font-weight:700}.pbook .pmsg:empty{display:none}
+.pbook .pend{margin-top:auto;width:100%}
+.pbook :focus-visible{outline:2px solid #ffcf34!important}
+.pfr{border:2px solid #6c2f90;border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.pfr > div:first-child{display:flex;justify-content:space-between;gap:10px;background:#6c2f90;color:#fff;padding:9px 14px;font-weight:700}
+.pfr .pgr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;padding:6px;flex:1}
+.pfr .pgr > div{padding:10px 8px 8px;border-radius:7px}
+.pfr .pin2{background:var(--band)}
+.pfr .ph{white-space:nowrap;display:flex;justify-content:space-between;gap:6px;padding:0 6px 6px;font-size:12px;font-weight:700;color:var(--title)}
+.pfr .ph span:last-child,.prow .ps{color:var(--muted);font-weight:600}
+.prow{display:flex;align-items:center;gap:9px;width:100%;border:0;background:none;padding:7px 6px;text-align:left;min-height:34px}
+.prow:hover{background:var(--band)}
+.prow .pd{width:18px;height:18px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}
+.prow .pd.xo{box-shadow:inset 0 0 0 2.5px #111;background:#fff!important}
+.prow .pd.aa{border-radius:0;box-shadow:none;width:18px;font-size:15px;line-height:18px;text-align:center;color:var(--title)}
+.prow .pn{flex:1;min-width:0;font-weight:600;color:var(--title);font-size:13px}
+.prow .ps{font-size:11.5px;white-space:nowrap}
+.prow[aria-pressed=true]{background:var(--band);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.prow[aria-pressed=true] .ps{color:var(--accent);font-weight:700}
+.pfoot{font-size:12px;color:var(--muted);text-align:right;padding:0 4px}
+.lookbook{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;margin:0 -6px}
+@media (max-width:620px){ .pcols{grid-template-columns:minmax(0,1fr)} .pbook{min-height:0} }
+@media (max-width:420px){ .pfr .pgr{gap:2px;padding:4px} .pfr .pgr > div{padding:8px 2px 6px} .prow .ps{display:none} .prow[aria-pressed=true] .ps{display:inline} }
+
+/* the triangles sit in the middle only where there's room; Unlock carries the stores and reviews too */
+@media (max-width:1080px){ .bonus{display:none} }
+@media (max-width:700px){ .count,#clipDest{display:none} }
+@media (min-width:1081px){ #clipBtn{max-width:max(210px,24vw)} }
 @media (max-width:520px){
-  #clipBtn{max-width:calc(100vw - 250px)}
-  .bonus{position:static;transform:none}
-  header{padding:10px 12px;gap:10px;--hpad:12px}
+  .ulk{margin-right:0;padding:0 10px 0 38px;font-size:13px} .ulk.haspass{padding:0 36px 0 10px}
+  #clipBtn{max-width:calc(100vw - 300px);padding:0 10px}
+  header{padding:10px 12px;gap:8px;--hpad:12px} .tools{gap:2px} .clip{margin:0 2px}
   .brand .bn{display:none}
-  .count{display:none}
   #ed{padding:5vh 16px 40vh}
 }
+@media (max-width:374px){ .ulk .pl{display:none} .ulk,.ulk.haspass{width:36px;padding:0} }
 @media (hover:none) and (pointer:coarse){
-  .field input,.field select,.field textarea,#pasteLink{font-size:16px}
+  .pbook input,.field input,.field select,.field textarea,#pasteLink{font-size:16px}
 }
 header{padding-left:max(var(--hpad,20px),env(safe-area-inset-left));padding-right:max(var(--hpad,20px),env(safe-area-inset-right))}
 @media (prefers-reduced-motion:reduce){ *{transition:none!important} }
@@ -319,6 +402,7 @@ header{padding-left:max(var(--hpad,20px),env(safe-area-inset-left));padding-righ
   <button id="bookBtn" class="icon support" aria-label="Support the book" aria-expanded="false" aria-haspopup="dialog"><svg class="tri" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#03ae4b"/><stop offset="1" stop-color="#7cd2f6"/></linearGradient><linearGradient id="gvb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6c2f90"/><stop offset="1" stop-color="#13b6e3"/></linearGradient></defs><path d="M9 2.2 16.4 15.4H1.6Z" fill="url(#gg)" stroke="url(#gg)" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
     <div class="minis" role="group" aria-label="Book bonuses"><button class="mini" data-set="pulse" role="switch" aria-checked="false" aria-label="Reward pulse"><svg class="tri" width="10" height="10" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2.2 16.4 15.4H1.6Z" fill="url(#gvb)" stroke="url(#gvb)" stroke-width="1.6" stroke-linejoin="round"/></svg></button></div>
   </div>
+  <button id="unlockBtn" class="ulk" type="button" aria-expanded="false" aria-haspopup="dialog"><span class="pl">Unlock</span><span class="pk" aria-hidden="true"><svg class="lk" viewBox="0 0 12 12"><path class="sh" d="M3.8 5.6V3.9a2.2 2.2 0 0 1 4.4 0v1.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><rect x="2.4" y="5.2" width="7.2" height="5.2" rx="1.2" fill="currentColor"/></svg><svg class="ok" viewBox="0 0 12 12"><path d="M2.5 6.4 5 8.9 9.6 3.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
   <div class="tools">
     <button id="newBtn" class="icon" aria-label="New page" aria-expanded="false" aria-haspopup="dialog"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M9 15h6"/><path d="M12 18v-6"/></svg></button>
     <div class="clip" id="clipGroup">
@@ -336,6 +420,8 @@ header{padding-left:max(var(--hpad,20px),env(safe-area-inset-left));padding-righ
 <div id="newCard" class="card" role="dialog" aria-label="Start a new page"></div>
 <div id="linkCard" class="card" role="dialog" aria-label="Use these settings"></div>
 <div id="bookCard" class="card" role="dialog" aria-label="Support the book"></div>
+
+<div id="passCard" class="card" role="dialog" aria-label="Unlock themes and fonts with the book"></div>
 
 <div id="setCard" class="card" role="dialog" aria-label="Settings">
   <div class="tabs" role="tablist">
@@ -429,8 +515,9 @@ function destById(id){ for(var i=0;i<S.dests.length;i++) if(S.dests[i].id===id) 
 
 /* ---------- look ---------- */
 function applyLook(){
-  root.setAttribute('data-lw-theme',S.theme);
-  root.setAttribute('data-font',S.font);
+  var f=shownFont(); if(idIn(BOOKFONTS,f)) loadBookFonts();
+  root.setAttribute('data-lw-theme',shownTheme());
+  root.setAttribute('data-font',f);
   root.style.setProperty('--size',S.size+'px');
   root.style.setProperty('--measure',S.measure+'px');
   var h=$('hdr').getBoundingClientRect().height; if(h) root.style.setProperty('--hdr',Math.round(h)+'px');
@@ -914,14 +1001,14 @@ function showCard(el,btn){
   openCard=el; if(btn) btn.setAttribute('aria-expanded','true');
 }
 function closeCards(){
-  ['destMenu','setCard','newCard','linkCard','bookCard'].forEach(function(id){ $(id).classList.remove('open','shown'); });
-  $('clipMore').setAttribute('aria-expanded','false'); $('bookBtn').setAttribute('aria-expanded','false'); $('newBtn').setAttribute('aria-expanded','false'); $('setBtn').setAttribute('aria-expanded','false');
+  ['destMenu','setCard','newCard','linkCard','bookCard','passCard'].forEach(function(id){ $(id).classList.remove('open','shown'); });
+  $('clipMore').setAttribute('aria-expanded','false'); $('bookBtn').setAttribute('aria-expanded','false'); $('unlockBtn').setAttribute('aria-expanded','false'); $('newBtn').setAttribute('aria-expanded','false'); $('setBtn').setAttribute('aria-expanded','false');
   $('setBtn').classList.remove('on'); openCard=null;
 }
 document.addEventListener('mousedown',function(e){
   if(!openCard) return;
   if(openCard.contains(e.target)) return;
-  if(e.target.closest('#clipMore,#setBtn,#newBtn,#bookBtn')) return;
+  if(e.target.closest('#clipMore,#setBtn,#newBtn,#bookBtn,#unlockBtn')) return;
   closeCards();
 });
 document.addEventListener('keydown',function(e){
@@ -1151,8 +1238,12 @@ function renderClipPane(){
 function renderLookPane(){
   var p=$('paneLook'); p.innerHTML='';
   function grp(l,el){ var f=document.createElement('div'); f.className='field'; f.innerHTML='<span class="lab">'+l+'</span>'; f.appendChild(el); p.appendChild(f); }
-  grp('Theme',chips([['play','Play'],['paper','Soft Paper'],['dark','LYT Mode']],S.theme,function(v){ S.theme=v; save('theme',v); applyLook(); }));
-  grp('Font',chips([['recursive','Recursive'],['atkinson','Atkinson'],['familjen','Familjen']],S.font,function(v){ S.font=v; save('font',v); applyLook(); }));
+  grp('Theme',chips([['play','Play'],['paper','Soft Paper'],['dark','LYT Mode']],shownTheme(),function(v){ TRY.theme=null; S.theme=v; save('theme',v); applyLook(); renderLookPane(); }));
+  grp('Font',chips([['recursive','Recursive'],['atkinson','Atkinson'],['familjen','Familjen']],shownFont(),function(v){ TRY.font=null; S.font=v; save('font',v); applyLook(); renderLookPane(); }));
+  loadBookFonts();
+  var lb=document.createElement('div'); lb.className='lookbook';
+  [['theme',BOOKTHEMES.concat(HARDTHEMES)],['font',BOOKFONTS]].forEach(function(g){ g[1].forEach(function(x){ lb.appendChild(prow(g[0],x,function(){ if(mayUse(x[0])) renderLookPane(); else openPass(); })); }); });
+  grp(OWN.any||OWN.hard?'From the book':'From the book: click one to try it',lb);
   function range(l,min,max,val,unit,cb){
     var f=document.createElement('div'); f.className='field';
     f.innerHTML='<span class="lab">'+l+' <span class="num" style="font-weight:400">'+val+unit+'</span></span><input type="range" min="'+min+'" max="'+max+'" value="'+val+'">';
@@ -1234,6 +1325,7 @@ function wireErase(){
     ed.value=''; updCount(); dirtySinceClip=false;
     S.dests=defaults(); S.main=S.dests[DEFAULT_PRIMARY].id; S.recent=[]; S.told=false; S.opened=false;
     S.theme=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'play';
+    OWN={any:false,hard:false}; TRY={theme:null,font:null}; P={step:'intro',ed:'',order:'',email:'',note:''}; relabel();
     S.font='recursive'; S.size=19; S.measure=680; S.focus=true; S.pulse=true; S.clock='12'; S.dateFmt=''; S.timeFmt=''; S.silent=false; S.clear=true; S.legacy=false;
     applyLook(); renderClipBtn(); syncMinis(); closeCards();
     toast('Erased. Nothing from LYT Writer is left in this browser.','Undo',function(){ undoErase(snap); },8000);
@@ -1242,7 +1334,7 @@ function wireErase(){
 
 /* ---------- settings link: everything but your writing, carried in the link itself ---------- */
 /* The part after # never reaches the server, so the site stores and sees nothing. */
-var THEMES=['play','paper','dark'], FONTS=['recursive','atkinson','familjen'], BEHAV=BEHAVIORS.map(function(b){ return b[0]; });
+var THEMES=['play','paper','dark','p','y','cy','pk','ct','ik','to','xo'], FONTS=['recursive','atkinson','familjen','literata','courier','fraunces'], BEHAV=BEHAVIORS.map(function(b){ return b[0]; });
 function settingsObj(){
   return {v:1, dests:S.dests.map(function(d){ return {label:d.label,vault:d.vault,behavior:d.behavior,folder:d.folder,name:d.name,props:d.props,content:d.content}; }),
     main:Math.max(0,S.dests.indexOf(mainDest())), theme:S.theme, font:S.font, size:S.size, measure:S.measure,
@@ -1271,12 +1363,12 @@ function cleanSettings(o){
   function num(v,lo,hi,dflt){ v=+v; return isFinite(v)?Math.min(hi,Math.max(lo,Math.round(v))):dflt; }
   function bool(v,dflt){ return typeof v==='boolean'?v:dflt; }
   var mi=num(o.main,0,dests.length-1,0);
-  return {dests:dests, main:dests[mi].id, theme:THEMES.indexOf(o.theme)>-1?o.theme:S.theme, font:FONTS.indexOf(o.font)>-1?o.font:S.font,
+  return {dests:dests, main:dests[mi].id, theme:THEMES.indexOf(o.theme)>-1&&mayUse(o.theme)?o.theme:S.theme, font:FONTS.indexOf(o.font)>-1&&mayUse(o.font)?o.font:S.font,
     size:num(o.size,15,28,S.size), measure:num(o.measure,480,960,S.measure),
     focus:bool(o.focus,S.focus), pulse:bool(o.pulse,S.pulse), clock:(o.clock==='24'||o.clock==='12')?o.clock:S.clock, dateFmt:str(o.dateFmt,60), timeFmt:str(o.timeFmt,60), silent:bool(o.silent,S.silent), clear:bool(o.clear,S.clear), legacy:bool(o.legacy,S.legacy)};
 }
 var SET_KEYS=['dests','main','theme','font','size','measure','focus','pulse','clock','dateFmt','timeFmt','silent','clear','legacy'];
-function applySettings(n){ SET_KEYS.forEach(function(k){ S[k]=n[k]; save(k,n[k]); }); applyLook(); renderClipBtn(); syncMinis(); }
+function applySettings(n){ TRY.theme=TRY.font=null; SET_KEYS.forEach(function(k){ S[k]=n[k]; save(k,n[k]); }); applyLook(); renderClipBtn(); syncMinis(); }
 function copySettingsLink(){
   encodeSettings(settingsObj()).then(function(code){
     var url=location.origin+location.pathname+'#settings='+code;
@@ -1380,6 +1472,135 @@ $('bookBtn').addEventListener('click',function(){
 });
 
 
+/* ---------- Unlock, and LYT Pass: the same switch, stores, claim and pass as the LYT Linear Calendar ----------
+   Click a theme or font to try it: it stays on while you write and is never saved until it's yours.
+   A claim (edition, order number, email) opens things at once, on the honor system, and stays in this browser.
+   Nothing is sent anywhere unless you choose "Use this on your other devices", which goes to lytpass.com. */
+var BOOKTHEMES=[['p','Purple light','#7e49ae,#a679dc'],['y','Golden hour','#ffcf34,#d99a2b'],['cy','Cosmic blue','#13b6e3,#6f7fd0'],['pk','Cosmic pink','#ed3982,#8a6fd0']];
+var HARDTHEMES=[['ct','Citrus','#03ae4b,#ffcf34'],['ik','Ink','#17131f,#4a2a6b'],['to','Terracotta','#b5532c,#dd8a45'],['xo','X’s and O’s','#ffffff,#ffffff']];
+var BOOKFONTS=[['literata','Literata','Literata'],['courier','Courier Prime','Courier Prime'],['fraunces','Fraunces','Fraunces']];
+var EDS=[['hardcover','Hardcover'],['ebook','Ebook'],['audiobook','Audiobook']];
+var OWN=load('own',null)||{any:false,hard:false}, TRY={theme:null,font:null}, P={step:'intro',ed:'',order:'',email:'',note:''};
+function idIn(list,id){ return list.some(function(x){ return x[0]===id; }); }
+function nameIn(id){ return (BOOKTHEMES.concat(HARDTHEMES,BOOKFONTS).filter(function(x){ return x[0]===id; })[0]||['',''])[1]; }
+function mayUse(id){ return idIn(HARDTHEMES,id)?!!OWN.hard:(idIn(BOOKTHEMES,id)||idIn(BOOKFONTS,id))?!!(OWN.any||OWN.hard):true; }
+function shownTheme(){ return TRY.theme||(mayUse(S.theme)?S.theme:'play'); }
+function shownFont(){ return TRY.font||(mayUse(S.font)?S.font:'recursive'); }
+var bookFontsIn=false;
+function loadBookFonts(){ if(bookFontsIn) return; bookFontsIn=true; var l=document.createElement('link'); l.rel='stylesheet';
+  l.href='https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&family=Fraunces:ital,wght@0,300..800;1,300..800&family=Literata:ital,wght@0,300..800;1,300..800&display=swap'; document.head.appendChild(l); }
+function trying(){ return [TRY.theme,TRY.font].filter(Boolean); }
+function dropTry(){ TRY.theme=TRY.font=null; applyLook(); }
+/* use one that's yours, or put on one that isn't */
+function pick(kind,id){
+  P.note='';
+  if(mayUse(id)){ TRY[kind]=null; S[kind]=id; save(kind,id); }
+  else { TRY[kind]=TRY[kind]===id?null:id; if(!trying().length) P.step='intro'; else if(P.step==='done') P.step='intro'; }
+  applyLook();
+}
+var unlockBtn=$('unlockBtn');
+function relabel(){ var on=!!(OWN.any||OWN.hard); unlockBtn.classList.toggle('haspass',on); unlockBtn.firstElementChild.textContent=on?'LYT Pass':'Unlock';
+  unlockBtn.setAttribute('aria-label',on?'LYT Pass: what your book unlocks':'Unlock themes and fonts with the book'); }
+function grant(hard){
+  OWN.any=true; if(hard) OWN.hard=true; save('own',OWN); relabel();
+  /* what they were trying on is theirs now, if this edition opens it */
+  var missed=[]; ['theme','font'].forEach(function(k){ var id=TRY[k]; if(!id) return; TRY[k]=null; if(mayUse(id)){ S[k]=id; save(k,id); } else missed.push(nameIn(id)); });
+  applyLook(); return missed;
+}
+/* one row: a theme's color or a font's own letters, its name, and where it stands */
+function prow(kind,x,done){
+  var b=document.createElement('button'), on=(kind==='theme'?shownTheme():shownFont())===x[0], own=mayUse(x[0]);
+  b.type='button'; b.className='prow'; b.dataset.pick=x[0]; b.setAttribute('aria-pressed',on?'true':'false');
+  b.innerHTML=(kind==='theme'?'<span class="pd '+x[0]+'" style="background:linear-gradient(135deg,'+x[2]+')"></span>':'<span class="pd aa" style="font-family:\''+x[2]+'\'">Aa</span>')+
+    '<span class="pn"'+(kind==='font'?' style="font-family:\''+x[2]+'\'"':'')+'>'+esc(x[1])+'</span><span class="ps">'+(on?(own?'On':'Trying'):own?'Use it':'Try it')+'</span>';
+  b.addEventListener('click',function(){ pick(kind,x[0]); done(); });
+  return b;
+}
+function mkEl(tag,cls,html){ var e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; }
+function pbtn(cls,text,fn){ var b=mkEl('button',cls); b.type='button'; b.textContent=text; b.addEventListener('click',fn); return b; }
+function step(s){ P.step=s; renderPass(); var f=$('passCard').querySelector('.pbook button,.pbook a'); if(f) f.focus({preventScroll:true}); }
+function passBook(){
+  var c=mkEl('div','pbook'), t=trying(), hard=OWN.any&&!OWN.hard||t.some(function(id){ return idIn(HARDTHEMES,id); }), has=OWN.any||OWN.hard;
+  function h(x){ c.appendChild(mkEl('h2','',x)); } function p(x){ c.appendChild(mkEl('p','',x)); }
+  if(P.step==='stores'){
+    h(hard?'Pre-order the hardcover:':'Pre-order the book:');
+    var s=mkEl('div','pst'); STORES.filter(function(x){ return !(hard&&(x[0]==='Audible'||x[0]==='Readwise Books')); }).forEach(function(x){
+      var a=mkEl('a','',esc(x[0])+EXT); a.href=x[1]; a.target='_blank'; a.rel='noopener';
+      a.addEventListener('click',function(){ if(x[0]==='Audible') P.ed='audiobook'; setTimeout(function(){ if(P.step==='stores') step('claim'); },350); }); s.appendChild(a); });
+    c.appendChild(s); var e=mkEl('div','pend'); e.appendChild(pbtn('pln','I’ve already ordered it',function(){ step('claim'); })); e.appendChild(pbtn('pln','Back',function(){ step('intro'); })); c.appendChild(e);
+    return c;
+  }
+  if(P.step==='claim'){
+    h(has?'Add the hardcover':'You have it on order.'); p('Your order number is in the confirmation email. '+(has?'The other four themes open right away.':'Your themes and fonts open right away.'));
+    if(hard) P.ed='hardcover';
+    var f=mkEl('form'), g=mkEl('div','peds'), m=mkEl('div','pmsg'); f.noValidate=true; g.setAttribute('role','radiogroup'); g.setAttribute('aria-label','Which edition?'); m.setAttribute('role','alert');
+    EDS.forEach(function(x){ var b=pbtn('',x[1],function(){ P.ed=x[0]; Array.prototype.forEach.call(g.children,function(n){ n.setAttribute('aria-checked',n===b?'true':'false'); }); }); b.setAttribute('role','radio'); b.setAttribute('aria-checked',P.ed===x[0]?'true':'false'); g.appendChild(b); });
+    if(!has) f.appendChild(g);
+    function field(type,ph,k){ var i=mkEl('input'); i.type=type; i.placeholder=ph; i.setAttribute('aria-label',ph); i.autocomplete=type==='email'?'email':'off'; i.value=P[k]; i.addEventListener('input',function(){ P[k]=i.value; }); f.appendChild(i); return i; }
+    var o=field('text','Order number','order'), em=field('email','Your email','email'), go=mkEl('button','pgo','Unlock'); go.type='submit'; f.appendChild(m); f.appendChild(go); c.appendChild(f);
+    f.addEventListener('submit',function(ev){ ev.preventDefault(); var ord=P.order.trim(), mail=P.email.trim().toLowerCase();
+      if(!P.ed){ m.textContent='Pick the edition you ordered.'; return; }
+      if(ord.length<4||ord.length>60||!/\d/.test(ord)){ m.textContent='Add the order number from your confirmation email.'; o.focus(); return; }
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)){ m.textContent='That email doesn’t look right.'; em.focus(); return; }
+      save('claim',{edition:P.ed,order:ord,email:mail,at:new Date().toISOString()}); P.order='';
+      var ed=P.ed, miss=grant(ed==='hardcover'); P.note=miss.length?'Your '+ed+' opens 4 of the 8 themes. '+miss.join(' and ')+' comes with the hardcover.':''; step('intro'); });
+    var e2=mkEl('div','pend'); e2.appendChild(pbtn('pln','I still need the book',function(){ step('stores'); })); c.appendChild(e2);
+    return c;
+  }
+  if(t.length){
+    h('Trying '+t.map(function(id){ return esc(nameIn(id)); }).join(' and ')); p('Close this and write with '+(t.length>1?'them':'it')+' for a while. '+(t.length>1?'They stay':'It stays')+' on until you reload the page.');
+    c.appendChild(pbtn('pgo',hard?'Get it with the hardcover':'Get it with the book',function(){ step('stores'); })); c.appendChild(pbtn('pln','Revert to default',function(){ dropTry(); renderPass(); }));
+    return c;
+  }
+  if(has){
+    h('You’re in.'); p(P.note?esc(P.note):(OWN.hard?'All 8 themes and the 3 fonts are open':'4 themes and the 3 fonts are open')+', saved in this browser. Pick one to wear it.');
+    var e3=mkEl('div','pend'); e3.appendChild(pbtn('pln','Use this on your other devices',function(){ save('draft',ed.value); location.href=passUrl(); }));
+    if(!OWN.hard) e3.appendChild(pbtn('pln','Add the hardcover',function(){ step('stores'); })); c.appendChild(e3);
+    return c;
+  }
+  c.appendChild(mkEl('img')); c.lastChild.src='/book-cover.webp'; c.lastChild.alt='The cover of Linking Your Thinking'; c.lastChild.width=62;
+  h('Unlock more by<br>ordering the book.'); p('Your purchase of <em>Linking Your Thinking</em> gets you access to extra themes and fonts today. Pre-order the book (out June 8, 2027), then unlock them here.');
+  c.appendChild(pbtn('pgo','Pre-order the book',function(){ step('stores'); })); c.appendChild(pbtn('pln','I’ve already ordered it',function(){ step('claim'); }));
+  c.appendChild(pbtn('pln','I have a LYT Pass',function(){ save('draft',ed.value); location.href=passUrl(); }));
+  return c;
+}
+function renderPass(){
+  loadBookFonts();
+  var c=$('passCard'), top=c.scrollTop, cols=mkEl('div','pcols'), fr=mkEl('div','pfr'), gr=mkEl('div','pgr'), a=mkEl('div','pin2'), b=mkEl('div'); c.textContent='';
+  function rows(host,kind,list){ list.forEach(function(x){ host.appendChild(prow(kind,x,function(){ renderPass(); var f=c.querySelector('[data-pick="'+x[0]+'"]'); if(f) f.focus({preventScroll:true}); })); }); }
+  fr.appendChild(mkEl('div','','<span>Hardcover</span><span>'+(OWN.hard?'✓ All 8 are yours':'All 8 themes')+'</span>'));
+  a.appendChild(mkEl('div','ph','<span>Ebook or audiobook</span><span>'+(OWN.any||OWN.hard?'✓':'')+'</span>')); rows(a,'theme',BOOKTHEMES); rows(a,'font',BOOKFONTS);
+  b.appendChild(mkEl('div','ph','<span>Hardcover only</span><span>'+(OWN.hard?'✓':'4 more')+'</span>')); rows(b,'theme',HARDTHEMES);
+  gr.appendChild(a); gr.appendChild(b); fr.appendChild(gr); cols.appendChild(passBook()); cols.appendChild(fr); c.appendChild(cols);
+  c.appendChild(mkEl('div','pfoot','Already read it? Leave a few words on '+REVIEWS.map(function(x){ return '<a href="'+x[1]+'" target="_blank" rel="noopener">'+x[0]+'</a>'; }).join(' or ')+'.')); c.scrollTop=top;
+}
+function openPass(){
+  if(P.step==='claim'||P.step==='stores') P.step='intro';
+  var c=$('passCard'); renderPass(); showCard(c,unlockBtn);
+  var r=unlockBtn.getBoundingClientRect(), w=c.offsetWidth; c.style.right='auto'; c.style.left=Math.max(12,Math.min(window.innerWidth-w-12,r.left+r.width/2-w/2))+'px';
+}
+unlockBtn.addEventListener('click',function(){ if(openCard===$('passCard')){ closeCards(); return; } openPass(); });
+/* to LYT Pass: what they typed goes along after the #, which no server ever sees */
+function passUrl(){ var u='https://lytpass.com/?app=write', k=load('claim',null); return k?u+'#claim='+b64u(new TextEncoder().encode(JSON.stringify({edition:k.edition,order:k.order,email:k.email}))):u; }
+/* back from LYT Pass with #pass=<a signed list of their unlocks>. The seal is checked right here with LYT Pass's public key, so nothing is sent. */
+var PASS_KEYS={'8b6004c0':{kty:'EC',crv:'P-256',x:'aGU5SYQOv8Mak7IZaEliXhKXEp9RC1kyRpmhdRslxT8',y:'51VHMbKQFoyHmS4h3w_YcF42IMRIaMDe5TDjAZFSURg'}};
+async function readPass(p){
+  var a=p.split('.'), dec=new TextDecoder(), key=PASS_KEYS[JSON.parse(dec.decode(unb64u(a[0]))).kid]; if(a.length!==3||!key) return null;
+  var k=await crypto.subtle.importKey('jwk',key,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
+  if(!await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},k,unb64u(a[2]),new TextEncoder().encode(a[0]+'.'+a[1]))) return null;
+  var b=JSON.parse(dec.decode(unb64u(a[1]))); return b.iss==='lytpass.com'&&Array.isArray(b.unlocks)?b:null;
+}
+function takePass(){
+  var m=/[#&]pass=([\w.-]+)/.exec(location.hash); if(!m) return; clearHash();
+  readPass(m[1]).catch(function(){ return null; }).then(function(b){
+    if(!b){ toast('That LYT Pass didn’t work. Open lytpass.com and try again.'); return; }
+    var hard=b.unlocks.indexOf('book-hardcover')>=0; if(!hard&&b.unlocks.indexOf('book')<0) return;
+    grant(hard); P.step='intro'; if(openCard===$('passCard')) renderPass();
+    toast('Your LYT Pass opened '+(hard?'all 8 themes':'4 themes')+' and the 3 fonts.','Choose one',openPass,9000);
+  });
+}
+window.addEventListener('hashchange',takePass);
+
 /* ---------- book bonus switches: the small triangles beside Support the book ---------- */
 var BONUS={pulse:{name:'Reward pulse',on:function(){ rewardPulse(); }}};
 function syncMinis(){
@@ -1407,7 +1628,7 @@ function toast(msg,act,fn,ms){
 
 /* ---------- start ---------- */
 window.LYTW={formatDate:formatDate, fill:fill, S:S, build:build, urlFor:obsidianUrlFor, clip:clip, encode:function(){ return encodeSettings(settingsObj()); }};
-applyLook(); updCount(); renderClipBtn(); syncMinis(); checkSettingsLink();
+applyLook(); updCount(); renderClipBtn(); syncMinis(); relabel(); if(OWN.any||OWN.hard) unlockBtn.classList.add('glint'); checkSettingsLink(); takePass();
 requestAnimationFrame(function(){ requestAnimationFrame(function(){ document.querySelector('.bonus').classList.add('ready'); }); });
 window.addEventListener('resize',applyLook);
 /* on-screen keyboards: fit the page to the part of the screen above the keyboard, so the bar
