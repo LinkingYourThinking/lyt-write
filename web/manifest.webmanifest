@@ -1,6 +1,6 @@
 {
-  "name": "LYT Writer",
-  "short_name": "LYT Writer",
+  "name": "LYT Write",
+  "short_name": "LYT Write",
   "description": "A blank page for freewriting. One click clips it into your Obsidian vault.",
   "start_url": "/",
   "scope": "/",

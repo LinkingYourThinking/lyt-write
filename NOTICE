@@ -1,7 +1,7 @@
-LYT Writer includes code adapted from Obsidian Web Clipper
+LYT Write includes code adapted from Obsidian Web Clipper
 (https://github.com/obsidianmd/obsidian-clipper): the clip handoff in web/index.html
 (saveToObsidian, tryClipboardWrite, openObsidianUrl, copyToClipboard, sanitizeFileName).
-LYT Writer is not made by or affiliated with Obsidian.
+LYT Write is not made by or affiliated with Obsidian.
 
 MIT License
 

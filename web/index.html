@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow"><!-- pre-launch: remove at launch -->
-<title>LYT Writer</title>
+<title>LYT Write</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="LYT Writer">
+<meta name="apple-mobile-web-app-title" content="LYT Write">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#2e313c" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="LYT Writer">
-<meta property="og:title" content="LYT Writer">
+<meta property="og:site_name" content="LYT Write">
+<meta property="og:title" content="LYT Write">
 <meta property="og:description" content="A blank page for freewriting. One click clips it into your Obsidian vault.">
 <meta property="og:url" content="https://lytwrite.com/">
 <meta property="og:image" content="https://lytwrite.com/og.png">
@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Recursive:slnt,wght,CASL,CRSV,MONO@-15..0,300..1000,0..1,0..1,0..1&family=Atkinson+Hyperlegible+Next:ital,wght@0,200..800;1,200..800&family=Familjen+Grotesk:ital,wght@0,400..700;1,400..700&display=swap">
 <!--
-  LYT Writer, a one-off web app from Linking Your Thinking.
+  LYT Write, a one-off web app from Linking Your Thinking.
 
   The clip handoff (saveToObsidian, tryClipboardWrite, sanitizeFileName) is adapted
   from Obsidian Web Clipper, https://github.com/obsidianmd/obsidian-clipper
@@ -57,7 +57,7 @@
   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
   SOFTWARE.
 
-  LYT Writer is not made by or affiliated with Obsidian.
+  LYT Write is not made by or affiliated with Obsidian.
 -->
 <style>
 /* Themes follow Maps of the Ideaverse via the LYT Linear Calendar: Play, Soft Paper, LYT Mode */
@@ -396,7 +396,7 @@ header{padding-left:max(var(--hpad,20px),env(safe-area-inset-left));padding-righ
     <svg width="11" height="11" viewBox="0 0 11 11"><defs><linearGradient id="gv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6c2f90"/><stop offset="1" stop-color="#13b6e3"/></linearGradient></defs><circle cx="5.5" cy="5.5" r="5.5" fill="url(#gv)"/></svg>
     <i></i>
     <svg width="11" height="11" viewBox="0 0 11 11"><defs><linearGradient id="gm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ed3982"/><stop offset="1" stop-color="#ffcf34"/></linearGradient></defs><rect width="11" height="11" fill="url(#gm)"/></svg>
-  </span><span class="bn">LYT Writer</span></div>
+  </span><span class="bn">LYT Write</span></div>
   <span class="count num" id="count" aria-live="off">0 words</span>
   <div class="bonus">
   <button id="bookBtn" class="icon support" aria-label="Support the book" aria-expanded="false" aria-haspopup="dialog"><svg class="tri" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#03ae4b"/><stop offset="1" stop-color="#7cd2f6"/></linearGradient><linearGradient id="gvb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6c2f90"/><stop offset="1" stop-color="#13b6e3"/></linearGradient></defs><path d="M9 2.2 16.4 15.4H1.6Z" fill="url(#gg)" stroke="url(#gg)" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
@@ -867,7 +867,7 @@ function copyToClipboard(text){
     });
 }
 
-var CLIPBOARD_ERROR='LYT Writer could not reach your clipboard. Your text is safe in LYT Writer: open it, then Settings, Recent.';
+var CLIPBOARD_ERROR='LYT Write could not reach your clipboard. Your text is safe in LYT Write: open it, then Settings, Recent.';
 
 /* src/utils/obsidian-note-creator.ts: tryClipboardWrite */
 function tryClipboardWrite(fileContent,obsidianUrl){
@@ -1223,7 +1223,7 @@ function renderClipPane(){
   g.appendChild(sw('Open the note after a clip','Obsidian shows the clipped note. Off: it saves the note quietly.',!S.silent,function(v){ S.silent=!v; save('silent',!v); }));
   p.appendChild(g);
   var sl=document.createElement('div'); sl.className='sec field';
-  sl.innerHTML='<span class="eyebrow">Settings link</span><p class="hint">One link that carries these destinations and your look, not your writing. Bookmark it or keep it in a note, so that whenever you open up LYT Writer, you can easily paste in your settings (your export settings, obsidian vault name, your themes, and the rest of your LYT Writer settings).</p>';
+  sl.innerHTML='<span class="eyebrow">Settings link</span><p class="hint">One link that carries these destinations and your look, not your writing. Bookmark it or keep it in a note, so that whenever you open up LYT Write, you can easily paste in your settings (your export settings, obsidian vault name, your themes, and the rest of your LYT Write settings).</p>';
   var cb=document.createElement('button'); cb.className='linkbtn'; cb.style.cssText='align-self:flex-start;margin-left:-8px'; cb.textContent='Copy settings link';
   cb.addEventListener('click',copySettingsLink); sl.appendChild(cb);
   var pr=document.createElement('div'); pr.className='row'; pr.style.gap='6px';
@@ -1285,12 +1285,12 @@ function renderRecentPane(){
 }
 function renderAboutPane(){
   $('paneAbout').innerHTML=
-    '<h2>LYT Writer</h2>'+
+    '<h2>LYT Write</h2>'+
     '<p>A blank page for freewriting. When you’re done, Clip sends it into your Obsidian vault, exactly where and how you set it up.</p>'+
-    '<div class="sec field"><span class="eyebrow">Where your words live</span><p class="hint">Only in this browser, on this device, until you clip. Nothing is sent anywhere else. LYT Writer keeps your page, Recent and your settings here.</p><div style="display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin-left:-6px"><button class="danger" id="eraseWriting">Erase my writing (settings stay)</button><button class="danger" id="eraseAll">Erase everything (my writing and settings)</button></div></div>'+
+    '<div class="sec field"><span class="eyebrow">Where your words live</span><p class="hint">Only in this browser, on this device, until you clip. Nothing is sent anywhere else. LYT Write keeps your page, Recent and your settings here.</p><div style="display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin-left:-6px"><button class="danger" id="eraseWriting">Erase my writing (settings stay)</button><button class="danger" id="eraseAll">Erase everything (my writing and settings)</button></div></div>'+
     '<div class="sec field"><span class="eyebrow">How a clip works</span><p class="hint">Clip copies the note to your clipboard and asks Obsidian, through an <span class="mono">obsidian://</span> link, to make it. Obsidian has to be installed on this device. The first time, your browser asks to open Obsidian; tick “Always allow” and every clip after that is one click. Your clipboard then holds the clipped note.</p></div>'+
     '<div class="sec field"><span class="eyebrow">Keys</span><p class="hint"><kbd>⌘</kbd> or <kbd>Ctrl</kbd> + <kbd>Enter</kbd> clips to the Clip button’s destination. <kbd>Esc</kbd> closes a card.</p><p class="hint">Type <kbd>-</kbd> and a space to start a bulleted list, or <kbd>1.</kbd> and a space for a numbered one. <kbd>Tab</kbd> and <kbd>Shift</kbd> + <kbd>Tab</kbd> nest and un-nest; <kbd>Enter</kbd> on an empty item steps out. <kbd>⌘</kbd> + <kbd>B</kbd> bold, <kbd>⌘</kbd> + <kbd>I</kbd> italic. It all clips as Markdown.</p></div>'+
-    '<div class="sec field"><span class="eyebrow">Credit</span><p class="hint">The clip handoff is adapted from <a href="https://github.com/obsidianmd/obsidian-clipper" target="_blank" rel="noopener">Obsidian Web Clipper</a>, © 2024 Obsidian, MIT License. LYT Writer is not made by or affiliated with Obsidian.</p></div>'+
+    '<div class="sec field"><span class="eyebrow">Credit</span><p class="hint">The clip handoff is adapted from <a href="https://github.com/obsidianmd/obsidian-clipper" target="_blank" rel="noopener">Obsidian Web Clipper</a>, © 2024 Obsidian, MIT License. LYT Write is not made by or affiliated with Obsidian.</p></div>'+
     '<p class="quiet">From <a href="https://www.linkingyourthinking.com" target="_blank" rel="noopener">Linking Your Thinking</a>.</p>';
 }
 function renderSettings(){ renderClipPane(); renderLookPane(); renderRecentPane(); renderAboutPane(); wireErase(); }
@@ -1328,7 +1328,7 @@ function wireErase(){
     OWN={any:false,hard:false}; TRY={theme:null,font:null}; P={step:'intro',ed:'',order:'',email:'',note:''}; relabel();
     S.font='recursive'; S.size=19; S.measure=680; S.focus=true; S.pulse=true; S.clock='12'; S.dateFmt=''; S.timeFmt=''; S.silent=false; S.clear=true; S.legacy=false;
     applyLook(); renderClipBtn(); syncMinis(); closeCards();
-    toast('Erased. Nothing from LYT Writer is left in this browser.','Undo',function(){ undoErase(snap); },8000);
+    toast('Erased. Nothing from LYT Write is left in this browser.','Undo',function(){ undoErase(snap); },8000);
   });
 }
 

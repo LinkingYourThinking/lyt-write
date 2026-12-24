@@ -1,4 +1,4 @@
-# LYT Writer
+# LYT Write
 
 A blank page for freewriting, from Linking Your Thinking. When you're done, **Clip** sends the page into your Obsidian vault, exactly where and how you set it up, in one click.
 
@@ -24,4 +24,4 @@ Live at [lytwrite.com](https://lytwrite.com) (pre-launch, not indexed). lytwrite
 Repo: `LinkingYourThinking/lyt-write` (renamed from `lyt-writer` on Dec 24, 2026). Netlify publishes `web/` on every push to `main` (`netlify.toml`). Pre-launch, `web/robots.txt`, the robots meta tag and an `X-Robots-Tag` header keep search engines out; remove all three at launch.
 
 ## Credit
-The clip handoff is adapted from [Obsidian Web Clipper](https://github.com/obsidianmd/obsidian-clipper) (MIT). See `NOTICE`. LYT Writer is not made by or affiliated with Obsidian.
+The clip handoff is adapted from [Obsidian Web Clipper](https://github.com/obsidianmd/obsidian-clipper) (MIT). See `NOTICE`. LYT Write is not made by or affiliated with Obsidian.
