@@ -352,8 +352,10 @@ kbd{font-family:inherit;font-size:11.5px;border:1px solid var(--line);border-bot
 .pbook .pmsg{font-size:12px;font-weight:700}.pbook .pmsg:empty{display:none}
 .pbook .pend{margin-top:auto;width:100%}
 .pbook :focus-visible{outline:2px solid #ffcf34!important}
-.pfr{border:2px solid #6c2f90;border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
-.pfr > div:first-child{display:flex;justify-content:space-between;gap:10px;background:#6c2f90;color:#fff;padding:9px 14px;font-weight:700}
+.pfr{border:1.5px solid #dcc8ec;border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.pfr > div:first-child{display:flex;justify-content:space-between;gap:10px;background:#ecdff6;color:#4a1f66;padding:9px 14px;font-weight:700}
+[data-lw-theme="dark"] .pfr,[data-lw-theme="ik"] .pfr{border-color:#5a4273}
+[data-lw-theme="dark"] .pfr > div:first-child,[data-lw-theme="ik"] .pfr > div:first-child{background:#46315d;color:#f1e6fa}
 .pfr .pgr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;padding:6px;flex:1}
 .pfr .pgr > div{padding:10px 8px 8px;border-radius:7px}
 .pfr .pin2{background:var(--band)}
