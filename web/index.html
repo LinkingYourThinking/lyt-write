@@ -1547,7 +1547,7 @@ function passBook(){
     f.addEventListener('submit',function(ev){ ev.preventDefault(); var ord=P.order.trim(), mail=P.email.trim().toLowerCase();
       if(!P.ed){ m.textContent='Pick the edition you ordered.'; return; }
       if(!ord){ m.textContent='Add the order number from your confirmation email.'; o.focus(); return; }
-      if(badOrder(ord)){ m.textContent='Invalid order number. Please contact us at hello@linkingyourthinking.com for support.'; o.focus(); return; }
+      if(badOrder(ord,P.ed)){ m.textContent='Invalid order number. Please contact us at hello@linkingyourthinking.com for support.'; o.focus(); return; }
       if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)){ m.textContent='That email doesn’t look right.'; em.focus(); return; }
       save('claim',{edition:P.ed,order:ord,email:mail,at:new Date().toISOString()}); P.order='';
       var ed=P.ed, miss=grant(ed==='hardcover'); P.note=miss.length?'Your '+ed+' opens 4 of the 8 themes. '+miss.join(' and ')+' comes with the hardcover.':''; step('intro'); });
@@ -1589,10 +1589,11 @@ function openPass(){
 unlockBtn.addEventListener('click',function(){ if(openCard===$('passCard')){ closeCards(); return; } openPass(); });
 /* Order numbers (Dec 24): turns away made-up ones, on the shape alone; no store lets us look an order up. Amazon and Audible are 3-7-7 digits, or D01-7-7 for digital orders.
    Other stores' shapes aren't known for sure, so those only have to not look invented. The same function is in the calendar (unlock.js), LYT Write (index.html) and LYT Pass (lib/order.mjs): change all three together. */
-function badOrder(v){
+function badOrder(v,ed){
   var s=String(v||'').trim().toUpperCase().replace(/[\u2010-\u2015\u2212]/g,'-').replace(/^(ORDER|NUMBER|NO\.|ID|[#:\s])+/,'').replace(/\s*-\s*/g,'-'), d=s.replace(/\D/g,''), plain=!/[A-Z]/.test(s.replace(/^D\d\d-/,'')), up='01234567890123456789012345';
   function fake(x){ return x.length>3&&(/^(\d)\1+$/.test(x)||up.indexOf(x)>=0||up.indexOf(x.split('').reverse().join(''))>=0); }
   if(s.length<4||s.length>60||!d||/@/.test(s))return true;
+  if(d==='9781668224915'&&ed==='ebook')return false;   /* a Readwise Books pre-order shows no order number, only the ebook's ISBN (Nick, Dec 25) */
   if(['9781668224908','9781668224915','1668224909'].indexOf(d)>=0||s==='B0HNJ9QVVC')return true;   /* the book's own numbers, not an order */
   if(plain&&fake(d))return true;
   if(/^D\d\d-/.test(s)||/^\d{3}-\d/.test(s)){ var m=/^(?:D\d\d|\d{3})-(\d{7})-?(\d{7})$/.exec(s); return !m||m[1]===m[2]||fake(m[1])||fake(m[2]); }
