@@ -408,7 +408,7 @@ header{padding-left:max(var(--hpad,20px),env(safe-area-inset-left));padding-righ
   <button id="bookBtn" class="icon support" aria-label="Support the book" aria-expanded="false" aria-haspopup="dialog"><svg class="tri" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#03ae4b"/><stop offset="1" stop-color="#7cd2f6"/></linearGradient><linearGradient id="gvb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6c2f90"/><stop offset="1" stop-color="#13b6e3"/></linearGradient></defs><path d="M9 2.2 16.4 15.4H1.6Z" fill="url(#gg)" stroke="url(#gg)" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
     <div class="minis" role="group" aria-label="Book bonuses"><button class="mini" data-set="pulse" role="switch" aria-checked="false" aria-label="Reward pulse"><svg class="tri" width="10" height="10" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2.2 16.4 15.4H1.6Z" fill="url(#gvb)" stroke="url(#gvb)" stroke-width="1.6" stroke-linejoin="round"/></svg></button></div>
   </div>
-  <button id="unlockBtn" class="ulk" type="button" aria-expanded="false" aria-haspopup="dialog"><span class="pl">Unlock</span><span class="pk" aria-hidden="true"><svg class="lk" viewBox="0 0 12 12"><path class="sh" d="M3.8 5.6V3.9a2.2 2.2 0 0 1 4.4 0v1.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><rect x="2.4" y="5.2" width="7.2" height="5.2" rx="1.2" fill="currentColor"/></svg><svg class="ok" viewBox="0 0 12 12"><path d="M2.5 6.4 5 8.9 9.6 3.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+  <button id="unlockBtn" class="ulk" type="button" aria-expanded="false" aria-haspopup="dialog"><span class="pl">Unlock More</span><span class="pk" aria-hidden="true"><svg class="lk" viewBox="0 0 12 12"><path class="sh" d="M3.8 5.6V3.9a2.2 2.2 0 0 1 4.4 0v1.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><rect x="2.4" y="5.2" width="7.2" height="5.2" rx="1.2" fill="currentColor"/></svg><svg class="ok" viewBox="0 0 12 12"><path d="M2.5 6.4 5 8.9 9.6 3.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
   <div class="tools">
     <button id="newBtn" class="icon" aria-label="New page" aria-expanded="false" aria-haspopup="dialog"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M9 15h6"/><path d="M12 18v-6"/></svg></button>
     <div class="clip" id="clipGroup">
@@ -1505,7 +1505,7 @@ function pick(kind,id){
   applyLook();
 }
 var unlockBtn=$('unlockBtn');
-function relabel(){ var on=!!(OWN.any||OWN.hard); unlockBtn.classList.toggle('haspass',on); unlockBtn.firstElementChild.textContent=on?'LYT Pass':'Unlock';
+function relabel(){ var on=!!(OWN.any||OWN.hard); unlockBtn.classList.toggle('haspass',on); unlockBtn.firstElementChild.textContent=on?'LYT Pass':'Unlock More';
   unlockBtn.setAttribute('aria-label',on?'LYT Pass: what your book unlocks':'Unlock themes and fonts with the book'); }
 function grant(hard){
   OWN.any=true; if(hard) OWN.hard=true; save('own',OWN); relabel();
